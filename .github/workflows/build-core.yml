@@ -1,0 +1,32 @@
+
+name: BkL Core CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Create build directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path build
+
+      - name: Build BkL Core
+        shell: cmd
+        run: cl /nologo /std:c++17 /EHsc /O2 /I include src\glow.cpp tests\test_main.cpp /Fe:build\glow-tests.exe
+
+      - name: Run tests
+        shell: cmd
+        run: build\glow-tests.exe
