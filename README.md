@@ -1,95 +1,70 @@
-# BKL — Blacklight Kernel
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,50:252525,100:777777&height=180&section=header&text=BLACKLIGHT%20KERNEL&fontSize=38&fontColor=ffffff&fontAlignY=40&desc=MAKE%20LIGHT%20MATTER.&descAlignY=65&descSize=16" width="100%" />
-</p>
+<div align="center">
 
-<h3 align="center">A new light is taking shape.</h3>
+# BLACKLIGHT KERNEL
 
-<p align="center">
-  A cinematic glow effect in development for Adobe After Effects.
-  <br/>
-  Designed to bring luminous detail, rich bloom, and cinematic atmosphere to every frame.
-</p>
+### BkL — Cinematic Glow Engine
 
-<p align="center">
-  <strong>Project Status:</strong> In Development
-  <br/>
-  <strong>Project Name:</strong> Blacklight Kernel
-  <br/>
-  <strong>Short Name:</strong> BKL
-</p>
+**MAKE LIGHT MATTER.**
+
+A custom glow engine designed for cinematic visual effects.
+
+![Status](https://img.shields.io/badge/Status-Development-orange)
+![Language](https://img.shields.io/badge/Language-C%2B%2B17-blue)
+![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)
+
+</div>
 
 ---
 
+## About
 
+Blacklight Kernel (BkL) is an original visual effects engine focused on creating cinematic glow and bloom effects.
 
-## ✦ About BKL
+The project is being developed with the goal of eventually becoming a native Adobe After Effects plugin.
 
-**Blacklight Kernel (BKL)** is an upcoming visual effects plugin designed for Adobe After Effects.
+## Core Features
 
-The project aims to deliver a refined glow experience, combining luminous highlights, cinematic bloom, and carefully controlled light diffusion into a creative tool built for motion designers and visual artists.
+- Brightness threshold extraction
+- Gaussian blur
+- Cinematic bloom generation
+- Adjustable glow intensity
+- Adjustable glow radius
+- Softness control
 
-BKL is being developed with a focus on visual quality, simplicity, and performance.
+## Project Structure
 
-## ⚡ Vision
+```text
+BKL-BLACKLIGHT-KERNEL/
+├── .github/
+│   └── workflows/
+│       └── build-core.yml
+├── include/
+│   └── bkl/
+│       └── glow.hpp
+├── src/
+│   └── glow.cpp
+├── tests/
+│   └── test_main.cpp
+└── README.md
+```
 
-Our vision is to create more than just another glow effect.
+## Development
 
-We want BKL to become a creative tool that gives artists greater control over light, atmosphere, and visual expression.
+BkL currently contains an independent C++17 glow core.
 
-- Cinematic Glow
-- Natural Light Diffusion
-- Rich Bloom Effects
-- Detailed Light Control
-- Clean and Intuitive Workflow
+The native After Effects integration is planned for a future development stage and requires the compatible Adobe After Effects SDK.
 
-*Every detail matters. Every light has a story.*
+## Vision
 
-## 🛠️ Development
-
-BKL is currently under active development.
-
-The development process focuses on building the core rendering engine, designing the visual experience, and preparing the plugin architecture for Adobe After Effects.
-
-Features and technical specifications may change throughout development.
-
-## 🎬 Compatibility
-
-- **Host Application:** Adobe After Effects
-- **Plugin Format:** Planned `.aex`
-- **Platform:** Windows
-- **Development Stage:** Early Development
-
-## 🗺️ Roadmap
-
-- [x] Project initialization
-- [x] Brand identity and naming
-- [x] Official website
-- [ ] Core glow engine
-- [ ] Light diffusion system
-- [ ] User interface
-- [ ] Rendering optimization
-- [ ] Initial testing
-- [ ] First public release
-
-## 🌐 Official Links
-
-- **Website:** [https://bkl.gt.tc](https://bkl.gt.tc)
-- **GitHub:** BKL Development Repository
-
-## 📌 Important Notice
-
-Blacklight Kernel is an independent project currently in development.
-
-It is not affiliated with, endorsed by, or officially associated with Adobe Inc.
+Our goal is to build a powerful, original and customizable glow engine for professional visual effects workflows.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>BLACKLIGHT KERNEL\</strong>
-&#x20; \<br/>
-&#x20; MAKE LIGHT MATTER.
-&#x20; \<br/>\<br/>
-&#x20; \<sub>Crafted for light. Designed for motion.\</sub>
-\</p>
+<div align="center">
+
+**BLACKLIGHT KERNEL — BkL**
+
+*MAKE LIGHT MATTER.*
+
+</div>
