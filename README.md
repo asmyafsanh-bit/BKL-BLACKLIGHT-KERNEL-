@@ -1,24 +1,28 @@
 # BKL — Blacklight Kernel
 
-\<p align="center">   \<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:050505,50:252525,100:777777&height=180&section=header&text=BLACKLIGHT%20KERNEL&fontSize=38&fontColor=ffffff&fontAlignY=40&desc=MAKE%20LIGHT%20MATTER.&descAlignY=65&descSize=16](https://capsule-render.vercel.app/api?type=waving\&color=0:050505,50:252525,100:777777\&height=180\&section=header\&text=BLACKLIGHT%20KERNEL\&fontSize=38\&fontColor=ffffff\&fontAlignY=40\&desc=MAKE%20LIGHT%20MATTER.\&descAlignY=65\&descSize=16)" width="100%" /> \</p>
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,50:252525,100:777777&height=180&section=header&text=BLACKLIGHT%20KERNEL&fontSize=38&fontColor=ffffff&fontAlignY=40&desc=MAKE%20LIGHT%20MATTER.&descAlignY=65&descSize=16" width="100%" />
+</p>
 
-\<h3 align="center">A new light is taking shape.\</h3>
+<h3 align="center">A new light is taking shape.</h3>
 
-\<p align="center">
-&#x20; A cinematic glow effect in development for Adobe After Effects.
-&#x20; \<br/>
-&#x20; Designed to bring luminous detail, rich bloom, and cinematic atmosphere to every frame.
-\</p>
+<p align="center">
+  A cinematic glow effect in development for Adobe After Effects.
+  <br/>
+  Designed to bring luminous detail, rich bloom, and cinematic atmosphere to every frame.
+</p>
 
-\<p align="center">
-&#x20; \<strong>Project Status:\</strong> In Development
-&#x20; \<br/>
-&#x20; \<strong>Project Name:\</strong> Blacklight Kernel
-&#x20; \<br/>
-&#x20; \<strong>Short Name:\</strong> BKL
-\</p>
+<p align="center">
+  <strong>Project Status:</strong> In Development
+  <br/>
+  <strong>Project Name:</strong> Blacklight Kernel
+  <br/>
+  <strong>Short Name:</strong> BKL
+</p>
 
 ---
+
+
 
 ## ✦ About BKL
 
