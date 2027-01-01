@@ -1,3 +1,4 @@
+
 #include "AEConfig.h"
 #include "entry.h"
 #include "AE_Effect.h"
@@ -61,9 +62,13 @@ static PF_Err GlobalSetup(PF_OutData* out_data)
     return PF_Err_NONE;
 }
 
-static PF_Err ParamsSetup(PF_OutData* out_data)
+static PF_Err ParamsSetup(
+    PF_InData* in_data,
+    PF_OutData* out_data
+)
 {
-    PF_Err err = PF_Err_NONE;
+    PF_ParamDef def;
+    AEFX_CLR_STRUCT(def);
 
     PF_ADD_FLOAT_SLIDERX(
         "Threshold",
@@ -107,7 +112,7 @@ static PF_Err ParamsSetup(PF_OutData* out_data)
 
     out_data->num_params = BKL_PARAM_COUNT;
 
-    return err;
+    return PF_Err_NONE;
 }
 
 static inline A_u_char ToByte(float value)
@@ -123,8 +128,10 @@ static PF_Err Render(
     PF_LayerDef* output
 )
 {
-    if (!params || !params[BKL_INPUT] ||
-        !output || !output->data) {
+    if (!params ||
+        !params[BKL_INPUT] ||
+        !output ||
+        !output->data) {
         return PF_Err_BAD_CALLBACK_PARAM;
     }
 
@@ -135,6 +142,13 @@ static PF_Err Render(
         input->height <= 0 ||
         output->width <= 0 ||
         output->height <= 0) {
+        return PF_Err_BAD_CALLBACK_PARAM;
+    }
+
+    if (!params[BKL_THRESHOLD] ||
+        !params[BKL_INTENSITY] ||
+        !params[BKL_RADIUS] ||
+        !params[BKL_SOFTNESS]) {
         return PF_Err_BAD_CALLBACK_PARAM;
     }
 
@@ -190,7 +204,7 @@ static PF_Err Render(
                 params[BKL_SOFTNESS]->u.fs_d.value
             );
 
-        bkl::Image result =
+        const bkl::Image result =
             bkl::GlowEngine::apply(source, settings);
 
         for (int y = 0; y < height; ++y) {
@@ -275,7 +289,6 @@ extern "C" DllExport PF_Err EffectMain(
     void* extra
 )
 {
-    (void)in_data;
     (void)extra;
 
     switch (cmd) {
@@ -287,7 +300,7 @@ extern "C" DllExport PF_Err EffectMain(
             return GlobalSetup(out_data);
 
         case PF_Cmd_PARAMS_SETUP:
-            return ParamsSetup(out_data);
+            return ParamsSetup(in_data, out_data);
 
         case PF_Cmd_RENDER:
             return Render(params, output);
