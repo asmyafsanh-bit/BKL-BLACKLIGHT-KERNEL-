@@ -297,7 +297,7 @@ extern "C" DllExport PF_Err EffectMain(
     switch (cmd) {
 
         case PF_Cmd_ABOUT:
-            return About(out_data);
+           return About(in_data, out_data);
 
         case PF_Cmd_GLOBAL_SETUP:
             return GlobalSetup(out_data);
