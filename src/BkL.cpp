@@ -1,9 +1,3 @@
-```cpp
-/*
-    BLACKLIGHT KERNEL (BkL)
-    Native After Effects effect adapter.
-*/
-
 #include "AEConfig.h"
 #include "entry.h"
 #include "AE_Effect.h"
@@ -302,4 +296,3 @@ extern "C" DllExport PF_Err EffectMain(
             return PF_Err_NONE;
     }
 }
-```
