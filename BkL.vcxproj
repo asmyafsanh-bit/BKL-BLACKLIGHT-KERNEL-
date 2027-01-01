@@ -50,18 +50,26 @@
     <ClCompile>
       <WarningLevel>Level4</WarningLevel>
       <Optimization>MaxSpeed</Optimization>
-      <FunctionLevelLinking>true</FunctionLevelLinking>
-      <IntrinsicFunctions>true</IntrinsicFunctions>
-      <SDLCheck>true</SDLCheck>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(AE_SDK_ROOT)\Examples\Headers;$(AE_SDK_ROOT)\Examples\Headers\SP;$(AE_SDK_ROOT)\Examples\Headers\Win;$(AE_SDK_ROOT)\Examples\Util;include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
-
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(AE_SDK_ROOT)\Examples\Headers;$(AE_SDK_ROOT)\Examples\Headers\SP;$(AE_SDK_ROOT)\Examples\Headers\Win;$(AE_SDK_ROOT)\Examples\Util;include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
 
@@ -75,9 +83,23 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ResourceCompile Include="resources\BkLPiPL.r" />
+    <CustomBuild Include="resources\BkLPiPL.r">
+      <Message>Generating BkL PiPL resource</Message>
+      <Command>
+if not exist "$(IntDir)" mkdir "$(IntDir)"
+cl /I "$(AE_SDK_ROOT)\Examples\Headers" /EP "$(ProjectDir)resources\BkLPiPL.r" &gt; "$(IntDir)BkLPiPL.rr"
+"$(AE_SDK_ROOT)\Examples\Resources\PiPLtool.exe" "$(IntDir)BkLPiPL.rr" "$(IntDir)BkLPiPL.rrc"
+cl /D "MSWindows" /EP "$(IntDir)BkLPiPL.rrc" &gt; "$(IntDir)BkLPiPL.rc"
+      </Command>
+      <Outputs>$(IntDir)BkLPiPL.rc</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ResourceCompile Include="$(IntDir)BkLPiPL.rc" />
   </ItemGroup>
 
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 
+</Project>
 </Project>
