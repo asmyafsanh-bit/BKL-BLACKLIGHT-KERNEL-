@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
@@ -101,5 +100,4 @@ cl /D "MSWindows" /EP "$(IntDir)BkLPiPL.rrc" &gt; "$(IntDir)BkLPiPL.rc"
 
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 
-</Project>
 </Project>
