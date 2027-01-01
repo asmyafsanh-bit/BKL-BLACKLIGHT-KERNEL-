@@ -36,7 +36,10 @@ enum ParamId {
     BKL_SOFTNESS_ID
 };
 
-static PF_Err About(PF_OutData* out_data)
+static PF_Err About(
+    PF_InData* in_data,
+    PF_OutData* out_data
+)
 {
     PF_SPRINTF(
         out_data->return_msg,
