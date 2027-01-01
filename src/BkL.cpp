@@ -271,7 +271,9 @@ extern "C" DllExport PF_Err PluginDataEntryFunction2(
     const char* inHostVersion
 )
 {
-    return PF_REGISTER_EFFECT_EXT2(
+    PF_Err result = PF_Err_INVALID_CALLBACK;
+
+    result = PF_REGISTER_EFFECT_EXT2(
         inPtr,
         inPluginDataCallBackPtr,
         "Blacklight Kernel",
@@ -281,6 +283,8 @@ extern "C" DllExport PF_Err PluginDataEntryFunction2(
         "EffectMain",
         "https://bkl.gt.tc"
     );
+
+    return result;
 }
 
 extern "C" DllExport PF_Err EffectMain(
